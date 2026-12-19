@@ -1,0 +1,17 @@
+# Sổ đăng ký repo nối vào lõi content-ytb. Lõi KHÔNG chép mã của repo nào: chỉ ghi chỗ lấy, bản ghim và vai trò.
+# Repo riêng tư của từng chủ kênh ghi ở repo-lien-ket.local.yaml (cùng định dạng, không đưa lên Git).
+# Nạp / cập nhật: ./lien-ket-repo.sh   (kéo về van-hanh/lien-ket/<ten>, đúng bản ghim)
+repo:
+  - ten: youtube-automation-agent
+    url: https://github.com/darkzOGx/youtube-automation-agent.git
+    ghim: 33900b0
+    dat_vao: van-hanh/dieu-khien/youtube-automation-agent
+    vai_tro: đăng nhập YouTube (OAuth) và thư viện googleapis cho dang-video.js, ban-dich-vi.js, so-lieu-*.js
+  - ten: agency-agents
+    url: https://github.com/msitarzewski/agency-agents.git
+    ghim: main
+    vai_tro: thư viện agent gốc của .claude/agents/ (bản Việt hoá đã kèm trong lõi)
+  - ten: VectCutAPI
+    url: https://github.com/sun-guannan/VectCutAPI.git
+    ghim: main
+    vai_tro: tuỳ chọn, dựng nháp CapCut qua MCP khi cần sửa tay một video

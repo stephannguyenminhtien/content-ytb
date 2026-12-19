@@ -28,3 +28,7 @@ van-hanh/dieu-khien/youtube-automation-agent/
 van-hanh/dieu-khien/da-dang.json
 van-hanh/dieu-khien/logs/
 *.log
+
+# Repo nối vào lõi (kéo bằng lien-ket-repo.sh) và sổ repo riêng của từng máy
+van-hanh/lien-ket/
+repo-lien-ket.local.yaml
