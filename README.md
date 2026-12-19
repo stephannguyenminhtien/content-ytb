@@ -7,6 +7,7 @@ Lõi dùng chung cho nhiều dự án; mỗi dự án chỉ có một tệp cấ
 **Trước khi dùng phải nạp đủ khoá của chính bạn** (cổng khoá chặn mọi công cụ nếu thiếu): xem mục *Nạp khoá* trong
 [HUONG-DAN-THEM-DU-AN.md](HUONG-DAN-THEM-DU-AN.md). Repo không chứa kịch bản, bộ nhớ hay nội dung riêng của kênh nào.
 
+**Đồ thị mã (Graphify):** `graphify-out/GRAPH_REPORT.md` (tóm tắt cụm), `graphify-out/graph.html` (mở bằng trình duyệt), `graphify-out/graph.json` (cho agent). Cập nhật sau khi sửa mã: `pip install graphifyy && graphify update .`; hỏi đồ thị: `graphify explain "beats.build"`, `graphify path "day_chuyen" "dung_v6"`.
 **Kỹ năng và công cụ gán theo đội:** `KY-NANG-VA-CONG-CU.md`.
 **Repo nối vào lõi:** xem `repo-lien-ket.yaml`; chạy `./lien-ket-repo.sh` để kéo đúng bản ghim. Repo riêng của bạn ghi ở `repo-lien-ket.local.yaml` (không lên Git).
 

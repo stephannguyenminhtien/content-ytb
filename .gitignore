@@ -32,3 +32,8 @@ van-hanh/dieu-khien/logs/
 # Repo nối vào lõi (kéo bằng lien-ket-repo.sh) và sổ repo riêng của từng máy
 van-hanh/lien-ket/
 repo-lien-ket.local.yaml
+
+# Graphify: chỉ giữ đồ thị, bỏ bộ đệm
+graphify-out/cache/
+graphify-out/manifest.json
+graphify-out/.graphify_*
