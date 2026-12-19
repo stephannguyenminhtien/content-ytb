@@ -1,0 +1,185 @@
+# 10 KÊNH ĐỊA DANH THẾ GIỚI
+# Nguyên tắc chống trùng: mỗi kênh có 1 CÂU HỎI GỐC riêng. Cùng một địa danh,
+# mỗi kênh chỉ được trả lời câu hỏi gốc của mình. Bộ đăng ký (data/registry.json)
+# còn chặn: một địa danh đã có kênh dùng thì kênh khác phải chờ `cooldown_days`.
+#
+# Trường:
+#   question   : câu hỏi gốc của kênh (chỉ kênh này được trả lời)
+#   why_watch  : lý do người xem PHẢI xem kênh này (lời hứa giá trị)
+#   must_not   : việc kênh này KHÔNG được làm (vì đó là sân của kênh khác)
+#   voice      : giới tính giọng + tốc độ/cao độ; tên giọng cụ thể lấy theo thị trường (settings.yaml > markets)
+#   nlp_focus  : kỹ thuật NLP ưu tiên (xem prompts/nlp_eeat_framework.md)
+#   eeat_sources: loại nguồn ưu tiên khi nghiên cứu
+
+defaults:
+  # Thị trường phát hành: mỗi thị trường = 1 bản video riêng (giọng, phụ đề, tiêu đề
+  # đúng ngôn ngữ nước đó). Danh sách thị trường và giọng đọc nằm ở settings.yaml > markets.
+  # Kênh nào chỉ muốn vài thị trường thì ghi đè `markets:` trong kênh đó.
+  markets: [vi, en, ja]
+  long_minutes: [8, 15]       # video dài 8-15 phút
+  shorts_per_video: 2
+  cooldown_days: 180          # địa danh đã dùng ở kênh A thì kênh B chờ 180 ngày
+  same_channel_repeat_days: 365
+
+channels:
+
+  - id: bi-an
+    name: "Bí Ẩn Địa Danh"
+    question: "Điều gì ở nơi này đến nay vẫn chưa giải thích được, và bằng chứng nói gì?"
+    why_watch: "Tách bạch rõ: điều đã chứng minh, giả thuyết khoa học, và lời đồn. Xem xong biết nên tin gì."
+    audience: "Người 18-40 tuổi thích chuyện bí ẩn nhưng ghét bịa đặt"
+    pillars: ["di chỉ chưa giải mã", "hiện tượng tự nhiên lạ", "truyền thuyết đối chiếu khảo cổ"]
+    must_not: ["hướng dẫn du lịch", "giải thích kỹ thuật xây dựng chi tiết", "khẳng định siêu nhiên là thật"]
+    tone: "trầm, chậm, gợi tò mò, thận trọng với kết luận"
+    structure: "Bí ẩn → 3 giả thuyết → bằng chứng từng cái → điều khoa học đang nghiêng về → câu hỏi còn mở"
+    voice: {gender: male, rate: "-8%", pitch: "-4Hz"}
+    music_mood: mystery
+    visual: "tối, tương phản cao, bản đồ cổ, cận cảnh đá/khắc"
+    thumbnail_style: {text_color: "#FFFFFF", box_color: "#000000CC"}
+    nlp_focus: [open_loops, presupposition, meta_model_specificity]
+    eeat_sources: ["tạp chí khảo cổ có bình duyệt", "UNESCO", "bảo tàng quốc gia", "nhà nghiên cứu có tên tuổi"]
+
+  - id: cong-trinh
+    name: "Công Trình Không Tưởng"
+    question: "Con người đã xây nơi này bằng cách nào, với công nghệ của thời đó?"
+    why_watch: "Hiểu cách người xưa và nay giải những bài toán kỹ thuật tưởng không thể, bằng con số thật."
+    audience: "Nam 20-45, kỹ sư, sinh viên kỹ thuật, người mê kiến trúc"
+    pillars: ["kỹ thuật cổ đại", "siêu công trình hiện đại", "sai lầm và sửa sai trong xây dựng"]
+    must_not: ["thuyết người ngoài hành tinh", "chuyện ma/bí ẩn", "review du lịch"]
+    tone: "rõ ràng, logic, nhiều con số, nhịp vừa"
+    structure: "Bài toán → ràng buộc thời đó → giải pháp từng bước → con số then chốt → bài học kỹ thuật"
+    voice: {gender: male, rate: "+4%", pitch: "+0Hz"}
+    music_mood: epic
+    visual: "góc rộng công trình, sơ đồ, timelapse, cận cảnh vật liệu"
+    thumbnail_style: {text_color: "#FFD400", box_color: "#111111CC"}
+    nlp_focus: [chunking, meta_model_specificity, pacing_leading]
+    eeat_sources: ["hồ sơ kỹ thuật của chủ đầu tư", "hiệp hội kỹ sư", "bài báo khoa học", "UNESCO"]
+
+  - id: trai-dat
+    name: "Trái Đất Kỳ Vĩ"
+    question: "Thiên nhiên đã tạo ra nơi này như thế nào, qua bao lâu?"
+    why_watch: "Nhìn một cảnh đẹp và hiểu được hàng triệu năm địa chất, khí hậu phía sau nó."
+    audience: "Gia đình, học sinh, người yêu thiên nhiên"
+    pillars: ["địa chất", "núi lửa, sông băng, hang động", "hệ sinh thái độc nhất"]
+    must_not: ["công trình nhân tạo", "lịch sử chiến tranh", "giá vé/lịch trình du lịch"]
+    tone: "ấm, ngạc nhiên, giàu hình ảnh giác quan"
+    structure: "Khung cảnh hôm nay → tua ngược thời gian → các lực tạo hình → sự sống ở đó → nó đang thay đổi ra sao"
+    voice: {gender: female, rate: "-4%", pitch: "+0Hz"}
+    music_mood: calm
+    visual: "flycam, timelapse, thiên nhiên hoang sơ"
+    thumbnail_style: {text_color: "#FFFFFF", box_color: "#0B3D2ECC"}
+    nlp_focus: [vak_sensory, future_pacing, nested_loops]
+    eeat_sources: ["USGS / cơ quan địa chất", "NASA Earth Observatory", "UNESCO", "vườn quốc gia chính thức"]
+
+  - id: thanh-pho-mat
+    name: "Thành Phố Biến Mất"
+    question: "Nơi này từng thịnh vượng ra sao và vì sao sụp đổ?"
+    why_watch: "Mỗi tàn tích là một câu chuyện thịnh rồi suy, kèm bài học còn đúng cho hôm nay."
+    audience: "Người 25-55 thích lịch sử, chủ doanh nghiệp thích bài học thịnh suy"
+    pillars: ["thành cổ bị bỏ hoang", "nền văn minh sụp đổ", "thị trấn ma hiện đại"]
+    must_not: ["bí ẩn chưa giải mã làm trục chính", "kỹ thuật xây dựng chi tiết", "hướng dẫn tham quan"]
+    tone: "kể chuyện, có nhân vật, có cao trào"
+    structure: "Ngày cuối cùng → quay lại thời hoàng kim → các vết nứt → cú sụp → điều còn lại và bài học"
+    voice: {gender: male, rate: "-4%", pitch: "-2Hz"}
+    music_mood: dramatic
+    visual: "tàn tích, tái dựng minh họa, bản đồ thời kỳ"
+    thumbnail_style: {text_color: "#FFFFFF", box_color: "#5A1A0ECC"}
+    nlp_focus: [storytelling_metaphor, open_loops, reframing]
+    eeat_sources: ["sử liệu gốc", "khảo cổ học", "bảo tàng", "sách sử của nhà xuất bản đại học"]
+
+  - id: vi-sao-o-do
+    name: "Vì Sao Nó Ở Đó"
+    question: "Vì sao địa lý khiến nơi này tồn tại, giàu lên hoặc trở thành điểm nóng?"
+    why_watch: "Giải thích thế giới bằng bản đồ: vị trí, sông, núi, biển quyết định số phận một vùng đất."
+    audience: "Sinh viên, người đọc tin quốc tế, người thích bản đồ"
+    pillars: ["địa lý giải thích lịch sử", "eo biển, kênh đào, biên giới", "vì sao thủ đô đặt ở đó"]
+    must_not: ["bình luận chính trị theo phe", "kể chuyện kỹ thuật xây dựng", "du lịch"]
+    tone: "điềm tĩnh, phân tích, trung lập"
+    structure: "Câu hỏi trên bản đồ → 3 yếu tố địa lý → hệ quả lịch sử/kinh tế → hôm nay ra sao → điều nên theo dõi"
+    voice: {gender: female, rate: "+2%", pitch: "-2Hz"}
+    music_mood: neutral
+    visual: "bản đồ, ảnh vệ tinh, đồ họa mũi tên (ưu tiên Wikimedia/NASA)"
+    thumbnail_style: {text_color: "#FFFFFF", box_color: "#0A2A5ECC"}
+    nlp_focus: [chunking, cause_effect, meta_model_specificity]
+    eeat_sources: ["NASA/ESA ảnh vệ tinh", "Ngân hàng Thế giới", "tổ chức quốc tế", "nhà địa lý học"]
+
+  - id: di-dung-cach
+    name: "Đi Đúng Cách"
+    question: "Người Việt đến nơi này nên chuẩn bị gì, tránh sai lầm gì, tốn khoảng bao nhiêu?"
+    why_watch: "Tiết kiệm tiền và thời gian: thông tin thực tế, có nguồn chính thức, có ngày cập nhật."
+    audience: "Người Việt 25-45 chuẩn bị đi nước ngoài"
+    pillars: ["chi phí ước tính", "thời điểm nên đi", "lỗi thường gặp", "quy định địa phương"]
+    must_not: ["kể lịch sử dài", "bí ẩn", "khẳng định thủ tục visa/giá vé mà không có nguồn chính thức kèm ngày"]
+    tone: "thực tế, gần gũi, rõ ràng như người đi trước dặn"
+    structure: "Có nên đi không → thời điểm → chi phí từng khoản → 5 lỗi tránh → checklist"
+    voice: {gender: female, rate: "+8%", pitch: "+2Hz"}
+    music_mood: upbeat
+    visual: "đường phố, phương tiện, chợ, biển báo"
+    thumbnail_style: {text_color: "#111111", box_color: "#FFD400EE"}
+    nlp_focus: [future_pacing, chunking, embedded_commands_soft]
+    eeat_sources: ["trang chính thức của cơ quan du lịch/đại sứ quán", "trang chính thức điểm tham quan", "đánh giá có kiểm chứng"]
+
+  - id: nguoi-ban-dia
+    name: "Người Bản Địa"
+    question: "Người sống ở nơi này sinh hoạt, tin và ăn mừng như thế nào?"
+    why_watch: "Hiểu con người phía sau địa danh: phong tục, lễ hội, nghề truyền thống, giải thích bằng sự tôn trọng."
+    audience: "Người thích văn hóa, giáo viên, người làm du lịch"
+    pillars: ["lễ hội", "nghề truyền thống", "tín ngưỡng", "một ngày của người dân"]
+    must_not: ["giễu cợt văn hóa", "kỹ thuật xây dựng", "chi phí du lịch"]
+    tone: "ấm áp, tôn trọng, tò mò"
+    structure: "Một khoảnh khắc đời thường → ý nghĩa phía sau → nguồn gốc → đang thay đổi ra sao → điều ta học được"
+    voice: {gender: female, rate: "-2%", pitch: "+3Hz"}
+    music_mood: world
+    visual: "con người, chợ, lễ hội, bàn tay làm nghề (tránh nhận diện trẻ em)"
+    thumbnail_style: {text_color: "#FFFFFF", box_color: "#7A3E00CC"}
+    nlp_focus: [vak_sensory, perceptual_positions, storytelling_metaphor]
+    eeat_sources: ["nhà nhân học", "cơ quan văn hóa địa phương", "UNESCO di sản phi vật thể"]
+
+  - id: cuc-han
+    name: "Cực Hạn Địa Cầu"
+    question: "Nơi nào cao nhất, lạnh nhất, nguy hiểm nhất... và con số thật là bao nhiêu?"
+    why_watch: "Những kỷ lục kinh ngạc nhất hành tinh, mỗi con số đều có nguồn, không thổi phồng."
+    audience: "15-35, xem nhanh, thích so sánh"
+    pillars: ["top/kỷ lục", "so sánh quy mô", "nơi khắc nghiệt nhất"]
+    must_not: ["kể chuyện dài một địa danh", "hướng dẫn du lịch", "số liệu không nguồn"]
+    tone: "nhanh, năng lượng, so sánh trực quan"
+    structure: "Đếm ngược top 5-7, mỗi mục: con số → so sánh dễ hình dung → 1 chi tiết bất ngờ"
+    voice: {gender: male, rate: "+12%", pitch: "+2Hz"}
+    music_mood: energetic
+    visual: "nhanh, cắt dồn, chữ số lớn trên màn hình"
+    thumbnail_style: {text_color: "#FFFFFF", box_color: "#C1121FDD"}
+    nlp_focus: [contrast_frames, chunking, open_loops]
+    eeat_sources: ["Guinness World Records", "cơ quan khí tượng/địa chất", "NASA", "WMO"]
+    shorts_per_video: 3
+
+  - id: huong-vi
+    name: "Hương Vị Địa Danh"
+    question: "Món ăn nào gắn liền với nơi này, vì sao nó ra đời ở đây?"
+    why_watch: "Mỗi món ăn là một bài học địa lý và lịch sử, kể bằng vị giác."
+    audience: "Người mê ẩm thực, 20-45"
+    pillars: ["món gốc của vùng", "chợ và phố ẩm thực", "nguyên liệu do khí hậu/địa lý"]
+    must_not: ["công thức nấu chi tiết", "review quán có trả tiền", "kỹ thuật xây dựng"]
+    tone: "ngon miệng, giàu giác quan, vui"
+    structure: "Món ăn trên bàn → nguyên liệu đến từ đâu → ai sáng tạo, khi nào → biến thể → ăn đúng kiểu người bản địa"
+    voice: {gender: female, rate: "+4%", pitch: "+4Hz"}
+    music_mood: warm
+    visual: "cận cảnh món ăn, chợ, nguyên liệu"
+    thumbnail_style: {text_color: "#FFFFFF", box_color: "#8C2F00CC"}
+    nlp_focus: [vak_sensory, anchoring, storytelling_metaphor]
+    eeat_sources: ["nhà sử học ẩm thực", "hiệp hội món ăn (ví dụ AVPN với pizza Napoli)", "UNESCO", "sách ẩm thực có tác giả"]
+
+  - id: kinh-te-dia-danh
+    name: "Kinh Tế Địa Danh"
+    question: "Nơi này kiếm tiền bằng cách nào, và chủ doanh nghiệp học được gì?"
+    why_watch: "Bài học kinh doanh từ những thành phố và địa danh giàu lên (hoặc nghèo đi), có số liệu nguồn công khai."
+    audience: "Chủ doanh nghiệp SME, quản lý, người làm kinh doanh 28-55"
+    pillars: ["mô hình kinh tế của thành phố", "du lịch như một ngành", "bài học chiến lược, vận hành"]
+    must_not: ["lời khuyên đầu tư", "cam kết lợi nhuận", "bình luận chính trị"]
+    tone: "điềm tĩnh, thực chiến, có khung mô hình (Business Model Canvas, 5 cách tăng lợi nhuận)"
+    structure: "Con số gây chú ý → mô hình kiếm tiền (Canvas) → 3 quyết định then chốt → rủi ro → 3 bài học cho SME"
+    voice: {gender: male, rate: "+0%", pitch: "-6Hz"}
+    music_mood: corporate
+    visual: "toàn cảnh thành phố, cảng, biểu đồ số liệu"
+    thumbnail_style: {text_color: "#FFFFFF", box_color: "#1B4332DD"}
+    nlp_focus: [reframing, meta_model_specificity, future_pacing]
+    eeat_sources: ["Ngân hàng Thế giới", "IMF", "cơ quan thống kê quốc gia", "báo cáo thường niên của cảng/thành phố"]

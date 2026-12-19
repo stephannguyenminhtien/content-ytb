@@ -1,0 +1,38 @@
+{
+  "spec_id": "001-tri-tue-noi-dung",
+  "title": "Trí tuệ nội dung tự học cho video địa danh",
+  "phase": "verified",
+  "created_at": "2026-12-19T01:59:46+00:00",
+  "updated_at": "2026-12-19T02:18:03+00:00",
+  "history": [
+    {
+      "phase": "specify",
+      "at": "2026-12-19T01:59:46+00:00",
+      "note": "Spec created"
+    },
+    {
+      "phase": "plan",
+      "at": "2026-12-19T02:01:15+00:00",
+      "forced": false,
+      "note": "Transitioned from specify to plan"
+    },
+    {
+      "phase": "tasks",
+      "at": "2026-12-19T02:03:23+00:00",
+      "forced": false,
+      "note": "Transitioned from plan to tasks"
+    },
+    {
+      "phase": "implement",
+      "at": "2026-12-19T02:03:27+00:00",
+      "forced": false,
+      "note": "Transitioned from tasks to implement"
+    },
+    {
+      "phase": "verified",
+      "at": "2026-12-19T02:18:03+00:00",
+      "forced": false,
+      "note": "Transitioned from implement to verified"
+    }
+  ]
+}

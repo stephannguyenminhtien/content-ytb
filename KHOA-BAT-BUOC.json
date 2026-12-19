@@ -1,0 +1,12 @@
+{
+  "_ghi_chu": "Cổng khoá: không đủ mục nào dưới đây thì mọi công cụ của repo dừng ngay. Mỗi nhóm 'mot_trong' cần ít nhất một khoá có giá trị.",
+  "env": [
+    {"ten": "Máy viết kịch bản", "mot_trong": ["ANTHROPIC_API_KEY", "GEMINI_API_KEY"]},
+    {"ten": "Kho cảnh quay", "mot_trong": ["PEXELS_API_KEY", "PIXABAY_API_KEY"]},
+    {"ten": "Bot Zalo điều khiển và báo cáo", "mot_trong": ["ZALO_BOT_TOKEN"]}
+  ],
+  "tep": [
+    {"ten": "Ứng dụng YouTube (OAuth)", "duong_dan": "van-hanh/dieu-khien/youtube-automation-agent/config/credentials.json", "khoa": "youtube"},
+    {"ten": "Đăng nhập kênh YouTube", "duong_dan": "van-hanh/dieu-khien/youtube-automation-agent/config/tokens.json", "khoa": "youtube"}
+  ]
+}

@@ -1,0 +1,4 @@
+# Giọng thật chạy trên máy (miễn phí, giấy phép Apache-2.0)
+vieneu            # tiếng Việt (+ chen tiếng Anh), nhân bản giọng từ đoạn ghi 3-8 giây
+kokoro>=0.9.2     # tiếng Anh Mỹ
+soundfile

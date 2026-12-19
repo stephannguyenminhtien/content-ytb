@@ -1,0 +1,9 @@
+.env
+data/
+output/
+__pycache__/
+*.pyc
+
+# data/ and output/ are symlinks to the NAS on the Mac (see noi-nas.sh) — never commit them
+/data
+/output

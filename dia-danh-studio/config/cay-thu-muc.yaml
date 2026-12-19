@@ -1,0 +1,80 @@
+# Cây thư mục chuẩn của kênh YTB địa danh (chủ kênh 17/12).
+# Mac mini chỉ giữ nền tảng vận hành: mã nguồn, cấu hình, khoá, dịch vụ, tệp tạm của tập đang dựng.
+# Mọi dữ liệu (đề tài, nguồn, kịch bản, clip tải về, nhạc nền, giọng, thành phẩm, nhật ký) nằm ở gốc NAS dưới đây.
+# Đây là tệp duy nhất mô tả cây; studio/cay.py đọc nó để tạo nhánh thiếu và kiểm tệp sai chỗ, sai tên mỗi ngày.
+goc_nas: /Volumes/NAS_DATA/KENH_YTB_DIA_DANH
+goc_tam_mac: ~/DIA_DANH_STUDIO/tam-nas/KENH_YTB_DIA_DANH   # chỉ dùng khi NAS lỗi, tối đa 15 GB
+
+nhanh:
+  - duong_dan: 00_DOC_TRUOC.md
+    loai: tep
+    muc_dich: Đọc trước khi dùng thư mục này
+  - duong_dan: CAU-TRUC-THU-MUC.md
+    loai: tep
+    muc_dich: Mô tả cây này (máy tự viết lại từ config/cay-thu-muc.yaml)
+  - duong_dan: BAN-GIAO.md
+    loai: tep
+    muc_dich: Bàn giao vận hành
+  - duong_dan: SO-DO-DUONG-ONG.md
+    loai: tep
+    muc_dich: Sơ đồ đường ống
+  - duong_dan: 01_MA_NGUON_SAO_LUU
+    muc_dich: Bản sao lưu mã nguồn (zip theo ngày)
+    ten: '^he-thong-loi-kenh-ytb_mac_\d{4}-\d{2}-\d{2}(_\d{4})?\.zip$'
+  - duong_dan: 02_NHAC_NEN_LUU_TRU
+    muc_dich: Kho nhạc nền cũ, ngừng dùng từ 18/12 (anh chốt chỉ dùng sfx). Giữ lại, chưa xoá khi anh chưa nói
+  - duong_dan: 02_SFX
+    muc_dich: Kho hiệu ứng + nền âm CC0 (BigSoundBank), danh mục trong danh-muc.json, ghi công trong GHI-CONG-SFX.txt
+    ten: '^(AMB|WATR|BELL|TRN|RAIN|FIRE|CRWD|BIRD|BOAT|AIR|SWSH|DSGN|_cam|danh-muc\.json|GHI-CONG-SFX\.txt)$'
+  - duong_dan: 03_GIONG_MAU
+    muc_dich: Giọng mẫu dùng cho lồng tiếng
+  - duong_dan: 04_PHONG_CHU
+    muc_dich: Phông chữ có giấy phép
+  - duong_dan: 05_DAU_RA
+    muc_dich: Thành phẩm. BAO-CAO.md là sổ các lần dựng
+    ten: '^(BAO-CAO\.md|KENH|LUU_TRU_CU)$'
+  - duong_dan: 05_DAU_RA/KENH
+    muc_dich: Thành phẩm theo kênh
+    ten: '^[a-z0-9-]+$'
+  - duong_dan: 05_DAU_RA/KENH/*
+    muc_dich: Mỗi tập một thư mục <ngày>_<mã tập> (video dài, shorts/, xem-tren-dien-thoai/, DANG-BAI.txt, CREDITS.txt)
+    ten: '^\d{4}-\d{2}-\d{2}_[a-z0-9-]+$'
+  - duong_dan: 05_DAU_RA/LUU_TRU_CU
+    muc_dich: Bản sao các thư mục thành phẩm cũ trước khi chuẩn hoá cây
+  - duong_dan: 06_DU_LIEU
+    muc_dich: Dữ liệu làm việc của các đội
+    ten: '^(de-tai\.json|day-chuyen-trang-thai\.json|DUNG(-[a-z0-9]+)?\.flag|cache|day-chuyen|kho-clip|nghien-cuu|storyboard|dang-dung-tay|kich-ban-nap|kich-ban-ra-soat|kich-ban-cho|kich-ban-da-dung|kich-ban-tam-dung|kich-ban-vi)$'
+  - duong_dan: 06_DU_LIEU/kich-ban-nap
+    muc_dich: Kịch bản do người hoặc Claude viết, chờ nạp vào hàng
+  - duong_dan: 06_DU_LIEU/kich-ban-ra-soat
+    muc_dich: Kịch bản đạt storyboard, chờ rà hình và tải cảnh
+    ten: '^\d{12}_[a-z0-9-]+\.(json|danh-sach-canh|tai-xong|dang-dung|lan-thu)$'
+  - duong_dan: 06_DU_LIEU/kich-ban-cho
+    muc_dich: Kịch bản đã tải đủ cảnh, chờ dựng
+    ten: '^\d{12}_[a-z0-9-]+\.(json|danh-sach-canh|tai-xong|dang-dung|lan-thu)$'
+  - duong_dan: 06_DU_LIEU/kich-ban-da-dung
+    muc_dich: Kịch bản đã dựng xong
+    ten: '^\d{12}_[a-z0-9-]+\.(json|danh-sach-canh|tai-xong|lan-thu)$'
+  - duong_dan: 06_DU_LIEU/kich-ban-tam-dung
+    muc_dich: Kịch bản bị loại hoặc tạm dừng, kèm lý do <tên>.LY-DO.txt
+    ten: '^\d{12}_[a-z0-9-]+\.(json|LY-DO\.txt|danh-sach-canh|tai-xong)$'
+  - duong_dan: 06_DU_LIEU/kich-ban-vi
+    muc_dich: Kịch bản tiếng Việt đi kèm
+  - duong_dan: 06_DU_LIEU/day-chuyen
+    muc_dich: Bản nháp của máy viết, mỗi đề tài một thư mục <mã tập>
+    ten: '^[a-z0-9-]+$'
+  - duong_dan: 06_DU_LIEU/storyboard
+    muc_dich: Ảnh storyboard và chấm hình theo từng kịch bản
+  - duong_dan: 06_DU_LIEU/nghien-cuu
+    muc_dich: Nguồn nghiên cứu (Wikipedia, ghi chú) theo đề tài
+  - duong_dan: 06_DU_LIEU/kho-clip
+    muc_dich: Kho clip có giấy phép theo đề tài, mỗi đề tài một thư mục kèm credits.json
+    ten: '^[a-z0-9-]+$'
+  - duong_dan: 06_DU_LIEU/cache
+    muc_dich: Clip tải về (footage), giọng đọc (voice), kết quả tìm kiếm. Máy tự dọn clip của tập đã dựng
+  - duong_dan: 06_DU_LIEU/cache/footage
+    muc_dich: Clip tải về
+  - duong_dan: 06_DU_LIEU/cache/voice
+    muc_dich: Giọng đọc đã tạo
+  - duong_dan: 07_NHAT_KY
+    muc_dich: Nhật ký các đội, báo cáo, gợi ý sửa lỗi, nhật ký dọn ổ

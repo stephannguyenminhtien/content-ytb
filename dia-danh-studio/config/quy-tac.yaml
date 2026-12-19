@@ -1,0 +1,88 @@
+# Machine-readable core rules. The human text is QUY-TAC-COT-LOI.md at the repo root; tools/kiem_quy_tac.py reads THIS file.
+# Change both in the same pull request (rule R10 "Đổi quy tắc").
+version: 4
+updated: 2026-12-18
+
+nas_root: /Volumes/NAS_DATA/KENH_YTB_DIA_DANH
+local_standin: ~/DIA_DANH_STUDIO/tam-nas/KENH_YTB_DIA_DANH
+app_root: ~/DIA_DANH_STUDIO/he-thong-loi-kenh-ytb/dia-danh-studio
+
+tree:                       # R2: required folders on the NAS
+  - 02_SFX
+  - 05_DAU_RA
+  - 05_DAU_RA/KENH
+  - 06_DU_LIEU
+  - 06_DU_LIEU/kich-ban-ra-soat
+  - 06_DU_LIEU/kich-ban-cho
+  - 06_DU_LIEU/kich-ban-tam-dung
+  - 06_DU_LIEU/kich-ban-da-dung
+  - 06_DU_LIEU/cache
+  - 07_NHAT_KY
+allowed_in_dau_ra:          # top-level entries allowed in 05_DAU_RA (others are flagged as "sai chỗ")
+  - KENH
+  - VIDEO-MAU
+  - BAO-CAO.md
+  - _THU
+links:                      # R1: app folders that must point at these NAS folders
+  data: 06_DU_LIEU
+  output: 05_DAU_RA
+
+channels:                   # R3: plan channel → file prefix (mirror of tools/day_chuyen.CHANNELS)
+  before-you-visit: byv
+  worth-it: wi
+  skip-this: st
+  before-its-gone: big
+  then-now: tn
+  how-built: hb
+  how-nature: hn
+  hidden-sea: hsa
+  tourists-miss: tm
+
+naming:                     # R3: file and folder names
+  script: '^\d{12}_[a-z0-9]+(-[a-z0-9]+)*\.json$'                 # 202612170622_wi-istanbul.json
+  script_legacy: '^\d{2}_[a-z-]+_[a-z0-9-]+\.json$'               # 02_cong-trinh_kenh-dao-panama.json (old, warn only)
+  episode: '^\d{4}-\d{2}-\d{2}_[a-z0-9]+(-[a-z0-9]+)*$'            # 2026-12-17_wi-istanbul
+  markers: [".danh-sach-canh", ".tai-xong", ".dang-dung"]
+
+episode_files: [video.mp4, thumbnail.jpg, DANG-BAI.txt, CREDITS.txt]   # R6
+# anh 17/12: output keeps only what is uploaded to YouTube; anything else in an episode folder is flagged
+episode_allowed: [video.mp4, DANG-BAI.txt, CREDITS.txt, thumbnail.jpg, shorts]
+
+script:                     # R4 content rules checked on scripts waiting in ra-soat / cho
+  required_meta: [channel, plan_channel, market, landmark, country, slug, out]
+  required_top: [title, why_watch, facts, segments]
+  min_words_en: 1150        # ≈ 8:15 at the real voice speed (2.25–2.47 words/s)
+  min_cluster_items: 3      # wide – medium – close per beat
+  min_cluster_share: 0.8    # share of beats that must carry a 3-shot cluster
+  hook_fx_types: [count, title, quote]
+  hook_fx_at_max: 0.1
+
+gates:                      # R5 thresholds (the code that enforces them is named next to each)
+  footage_min_clips: 20         # tools/kiem_hinh.py MIN_CLIPS
+  footage_min_people: 4         # tools/kiem_hinh.py MIN_PEOPLE
+  review_min_fit: 0.60          # tools/kiem_hinh.py MIN_FIT
+  review_min_place: 0.5         # tools/kiem_hinh.py MIN_PLACE
+  storyboard_min_seconds: 495   # tools/storyboard.py MIN_SECONDS (8:15)
+  real_video_share: 0.85        # tools/storyboard.py
+  people_share: 0.60            # tools/storyboard.py
+  export_min_seconds: 480       # tools/day_chuyen.py export_checks
+  export_lufs: -14
+  export_lufs_tol: 1.5
+  export_max_black: 1
+
+music:                    # anh 18/12: nhạc nền tắt (settings video.nhac_nen); kho cũ lưu ở 02_NHAC_NEN_LUU_TRU
+  credits_file: 02_NHAC_NEN_LUU_TRU/GHI-CONG-NHAC.txt
+  extensions: [.mp3, .m4a, .wav, .ogg]
+
+mac:
+  min_free_gb: 12           # services pause below this
+  warn_free_gb: 20
+  standin_max_gb: 15
+
+# R11: outside channels asking us to build videos from their scripts
+external:
+  root: 06_DU_LIEU/kenh-ngoai
+  register_file: DANG-KY.md
+  statuses: [cho-anh-duyet, uu-tien, xep-hang, tu-choi]
+  accepted: [uu-tien, xep-hang]
+  output_prefix: ngoai-

@@ -1,0 +1,30 @@
+# Khóa và dữ liệu máy — không bao giờ đưa lên Git
+.env
+**/.env
+!**/.env.example
+# Sản phẩm dựng, dữ liệu tải về
+dia-danh-studio/output/
+dia-danh-studio/data/
+dia-danh-studio/render-log.txt
+__pycache__/
+*.pyc
+*.mp4
+*.MP4
+*.LRF
+
+# Nhạc có giấy phép riêng, ghi công nhạc, video, khóa: giữ trên máy/NAS, không đưa lên Git
+*.mp3
+*.m4a
+*.mov
+**/GHI-CONG-NHAC*.txt
+**/khoa-*.txt
+**/tok*.txt
+.venv/
+# Đăng nhập YouTube/Google của từng máy
+**/credentials.json
+**/tokens.json
+**/client_secret*.json
+van-hanh/dieu-khien/youtube-automation-agent/
+van-hanh/dieu-khien/da-dang.json
+van-hanh/dieu-khien/logs/
+*.log

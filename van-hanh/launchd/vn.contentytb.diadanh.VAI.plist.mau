@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Mẫu LaunchAgent cho một đội. cai-launchd.sh thay __VAI__, __APP__, __LOGS__ rồi ghi ra tệp .plist. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>vn.contentytb.diadanh.__VAI__</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__APP__/tools/dich_vu.sh</string>
+    <string>__VAI__</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>60</integer>
+  <key>ProcessType</key><string>Background</string>
+  <key>LowPriorityIO</key><true/>
+  <key>Nice</key><integer>5</integer>
+  <key>StandardOutPath</key><string>__LOGS__/__VAI__.launchd.log</string>
+  <key>StandardErrorPath</key><string>__LOGS__/__VAI__.launchd.log</string>
+</dict>
+</plist>

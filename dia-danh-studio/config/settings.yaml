@@ -1,0 +1,117 @@
+# Cấu hình chung. Khóa API KHÔNG ghi ở đây: đặt trong tệp .env (xem .env.example).
+
+ai:
+  provider: auto          # claude | gemini | auto (Claude nếu có ANTHROPIC_API_KEY, không thì Gemini)
+  gemini_model: ""        # để trống = tự chọn model Gemini 'pro' ổn định mới nhất
+  gemini_fast_model: ""   # để trống = tự chọn model 'flash' ổn định mới nhất
+  # Mặc định Claude Opus 5.5. Muốn tiết kiệm hơn có thể đổi bước "plan" sang claude-haiku-5-5
+  # hoặc claude-sonnet-5-5 (chất lượng kịch bản có thể giảm, nên thử trước).
+  plan_model: claude-opus-5-5
+  research_model: claude-opus-5-5
+  script_model: claude-opus-5-5
+  effort: medium            # low | medium | high
+  max_web_searches: 8       # số lượt tìm web tối đa cho mỗi video (mỗi lượt có phí)
+  refusal_fallback: true    # tự chuyển model dự phòng nếu model chính từ chối
+
+footage:
+  providers: [pexels, pixabay, wikimedia]   # thứ tự ưu tiên
+  clip_seconds: [4, 7]       # mỗi cảnh dài 4-7 giây
+  per_query: 4               # số kết quả lấy về cho mỗi cụm từ tìm
+  min_width: 1280
+  # Wikimedia: chỉ nhận giấy phép cho phép dùng thương mại và chỉnh sửa
+  allowed_licenses: ["cc0", "public domain", "pd", "cc by", "cc by-sa"]
+  # Lọc cảnh kho (Pixabay/Pexels) theo quốc gia của địa danh: nhãn phải chứa ít nhất một từ
+  # require_any và không chứa từ exclude. Ảnh Wikimedia lọc theo chủ thể của từng câu (beat).
+  tag_filters:
+    # Clip đồ họa/AI/khái niệm không bao giờ là cảnh thật của địa danh
+    _global_exclude: [ai generated, generative ai, fantasy, illustration, 3d, cgi, computer-generated, animation,
+                      render, cartoon, ufo, alien, science fiction, surreal, futuristic, abstract, geometric,
+                      symbol, icon, looped, cinematic, christmas]
+    Egypt:
+      # nhãn phải nêu đúng nơi chốn (chữ "pyramid" một mình không đủ: Mexico, Tenerife, kim tự tháp kính…)
+      require_any: [giza, egypt, egyptian, cairo, sphinx, sinai, red sea, nile, khufu, pharaoh]
+      exclude: [mexico, maya, aztec, teotihuacan, louvre, las vegas, glass pyramid, sudan, khartoum, tenerife,
+                canary, uganda, ethiopia, step-pyramid, istanbul, turkey, goose]
+
+# Thị trường phát hành. Mỗi video được viết lại (không dịch máy) cho từng thị trường:
+# ngôn ngữ, đơn vị đo, ví dụ so sánh quen thuộc với người xem nước đó.
+markets:
+  vi:
+    country: Việt Nam
+    language: Vietnamese (tiếng Việt)
+    engine: vieneu         # giọng thật chạy trên máy, nhân bản được giọng anh (assets/voices/)
+    voices: {male: vi-VN-NamMinhNeural, female: vi-VN-HoaiMyNeural}   # dự phòng edge-tts
+    google_voices: {male: vi-VN-Chirp3-HD-Charon, female: vi-VN-Chirp3-HD-Aoede}
+    unit: words            # đếm độ dài theo từ (tiếng Việt: mỗi âm tiết là 1 từ)
+    speed_per_min: 270     # đo thực tế giọng VieNeu ~270 âm tiết/phút (150 làm video chỉ còn ~6 phút)
+    units_note: "hệ mét; tiền tệ quy đổi sang VND kèm đơn vị gốc"
+    font_key: latin
+  en:
+    country: United States
+    language: American English
+    engine: kokoro         # giọng thật chạy trên máy (Kokoro af_heart được chấm hạng A)
+    voices: {male: en-US-AndrewNeural, female: en-US-AvaNeural}
+    kokoro_lang: a
+    kokoro_voices: {male: am_michael, female: af_heart}
+    google_voices: {male: en-US-Chirp3-HD-Charon, female: en-US-Chirp3-HD-Aoede}
+    unit: words
+    speed_per_min: 150
+    units_note: "imperial first with metric in parentheses (feet, miles, °F); currency USD"
+    font_key: latin
+  ja:
+    country: 日本 (Japan)
+    language: Japanese (日本語), polite narration style (です・ます調)
+    engine: google         # tiếng Nhật: bản chạy máy còn yếu → dùng Google Chirp 3 HD
+    voices: {male: ja-JP-KeitaNeural, female: ja-JP-NanamiNeural}
+    kokoro_lang: j
+    kokoro_voices: {male: jm_kumo, female: jf_alpha}
+    google_voices: {male: ja-JP-Chirp3-HD-Charon, female: ja-JP-Chirp3-HD-Aoede}
+    unit: chars            # tiếng Nhật đếm theo ký tự
+    speed_per_min: 330
+    units_note: "metric; currency JPY; compare to Japanese landmarks (e.g. Tokyo Tower 333 m) when helpful"
+    font_key: cjk
+
+voice:
+  # Mặc định khi thị trường không ghi `engine`. Các lựa chọn:
+  #   vieneu     — giọng thật, chạy trên máy, Việt + Anh, nhân bản giọng từ đoạn ghi 3-8 giây (miễn phí)
+  #   kokoro     — giọng thật, chạy trên máy, tốt nhất cho tiếng Anh Mỹ (miễn phí)
+  #   google     — Google Cloud Chirp 3 HD, có vi/en/ja (trả phí theo ký tự, cần GOOGLE_TTS_API_KEY)
+  #   elevenlabs — rất tự nhiên, nhân bản giọng đa ngôn ngữ (trả phí, cần ELEVENLABS_API_KEY)
+  #   edge       — miễn phí, giọng máy; luôn là phương án dự phòng khi engine khác lỗi
+  engine: edge
+  elevenlabs_model: eleven_multilingual_v2
+
+video:
+  parallel_shots: 6
+  fps: 30
+  long: {width: 1920, height: 1080}
+  short: {width: 1080, height: 1920}
+  crf: 20
+  preset: veryfast
+  music_volume: 0.10         # nhạc nền nhỏ dưới giọng đọc
+  nhac_nen: false            # anh 18/12: không dùng nhạc nền (YouTube gỡ track Việt vì bản quyền nhạc), chỉ dùng sfx
+  subtitles: true
+  # Phông chữ theo hệ chữ, thử lần lượt (cjk dùng cho tiếng Nhật)
+  fonts_cjk:
+    - assets/fonts/NotoSansJP-Bold.ttf
+    - C:/Windows/Fonts/YuGothB.ttc
+    - C:/Windows/Fonts/meiryob.ttc
+    - /System/Library/Fonts/ヒラギノ角ゴシック W6.ttc
+    - /usr/share/fonts/truetype/wqy/wqy-zenhei.ttc
+  fonts:
+    - assets/fonts/Montserrat-ExtraBold.ttf
+    - C:/Windows/Fonts/arialbd.ttf
+    - /System/Library/Fonts/Supplemental/Arial Bold.ttf
+    - /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+
+paths:
+  data: data
+  output: output
+  music: /Volumes/NAS_DATA/KENH_YTB_DIA_DANH/02_NHAC_NEN_LUU_TRU   # 18/12: kho cũ, chỉ dùng khi bật lại video.nhac_nen. Mac mini: nhạc nền trên NAS, mỗi tâm trạng một thư mục
+  sfx: /Volumes/NAS_DATA/KENH_YTB_DIA_DANH/02_SFX   # anh 18/12: kho hiệu ứng + nền âm CC0 (BigSoundBank) thay nhạc nền
+  cache: data/cache
+
+kiem_tra:
+  # anh 19/12/2026: lỗi "Toàn bộ nguồn là Wikipedia" KHÔNG còn chặn (Before You Visit và các tập đang chờ như st-bangkok);
+  # chỉ ghi cảnh báo. Chỉ ngoại lệ mục này, mọi luật khác của eeat_check giữ nguyên. Đặt lại "chan" để chặn như cũ.
+  nguon_toan_wikipedia: canh_bao   # chan | canh_bao

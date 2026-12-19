@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.diadanh.baocaokenh</string>
+  <key>ProgramArguments</key><array>
+    <string>/Users/you/DIA_DANH_STUDIO/he-thong-loi-kenh-ytb/dia-danh-studio/.venv/bin/python</string>
+    <string>/Users/you/DIA_DANH_STUDIO/ngoai/bao-cao-kenh.py</string></array>
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>0</integer></dict>
+  <key>StandardOutPath</key><string>/Users/you/DIA_DANH_STUDIO/ngoai/logs/baocaokenh.log</string>
+  <key>StandardErrorPath</key><string>/Users/you/DIA_DANH_STUDIO/ngoai/logs/baocaokenh.log</string>
+</dict></plist>

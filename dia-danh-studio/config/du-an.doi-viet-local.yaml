@@ -1,0 +1,16 @@
+# content ytb — thông số của DỰ ÁN này (chủ kênh 17/12/2026: một lõi dựng chung, mỗi dự án một tệp như thế này).
+# Mã lõi đọc tệp này qua studio/du_an.py. Thiếu khóa nào thì dùng giá trị mặc định trong du_an.py (chính là giá trị
+# kênh địa danh đã chạy trước đây). Dự án khác trỏ lõi sang tệp của mình bằng biến môi trường CONTENT_YTB_DU_AN.
+# Không ghi khóa API ở đây: khóa chỉ nằm trong .env.
+
+ten: kenh-dia-danh
+nas_mount: ~/DIA_DANH_STUDIO/tam-viet   # anh 17/12 23:42: đội viết lưu tạm trên Mac, mai chuyển NAS
+nas_root: ~/DIA_DANH_STUDIO/tam-viet/KENH_YTB_DIA_DANH
+home: ~/DIA_DANH_STUDIO                            # trên Mac: mã, nhật ký dịch vụ, thư mục tạm
+local_standin: "{home}/tam-nas/KENH_YTB_DIA_DANH"  # nơi lưu tạm khi NAS lỗi
+
+nguong:
+  video_toi_thieu_giay: 480          # kiểm xuất: video ≥ 8:00
+  storyboard_toi_thieu_giay: 495     # cổng storyboard: lời dự kiến ≥ 8:15
+  tu_toi_thieu_en: 1150              # kịch bản tiếng Anh ≥ 1.150 từ
+  do_lon_lufs: -14                   # độ lớn âm thanh (chuẩn YouTube)

@@ -1,0 +1,5 @@
+{
+  "du_lieu": "/Volumes/NAS_DATA/KENH_YTB_DIA_DANH",
+  "dau_ra": "/Volumes/NAS_DATA/SDD_SYSTEM/tri-tue-out",
+  "ollama": {"bat": false, "url": "http://localhost:11434", "model": "qwen3:8b", "gioi_han_giay": 20}
+}
